@@ -1,0 +1,27 @@
+name: Hub validation
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: checkout Hub repository
+        uses: actions/checkout@v6
+
+      - name: validate workflows files
+        uses: docker://rhysd/actionslint:1.7.12
+        with:
+            args: -color
+            

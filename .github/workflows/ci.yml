@@ -1,0 +1,23 @@
+
+name: Reusable CI
+
+on:
+  workflow_call:
+    inputs:
+      node-version:
+        type: string
+        default: '24'
+
+      run-build:
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  node-ci:
+    uses: ./.github/workflows/node-ci.yml
+    with:
+      node-version: ${{ inputs.node-version }}
+      run-build: ${{ inputs.run-build }}

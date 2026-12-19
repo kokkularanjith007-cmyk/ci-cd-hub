@@ -1,0 +1,39 @@
+name: node.js CI
+
+on:
+  workflow_call:
+    inputs:
+      node-version:
+        type: string
+        required: true
+
+      run-build:
+        type: boolean
+        required: true
+    
+permissions:
+  contents: read
+
+jobs:
+    ci:
+        runs-on: ubuntu-latest
+
+        steps:
+          - name: checkout code
+            uses: actions/checkout@v6
+
+          - name: setup node.js
+            uses: actions/setup-node@v6
+            with:
+              node-version: ${{ inputs.node-version }}
+
+          - name: install dependencies
+            run: npm ci
+            
+          - name: run tests
+            run: npm test
+
+          - name: build application
+            if: ${{ inputs.run-build }}
+            run: npm run build
+
