@@ -12,6 +12,10 @@ on:
         type: boolean
         default: false
 
+      run-typecheck:
+        type: boolean
+        default: false
+
 permissions:
   contents: read
 
@@ -21,3 +25,4 @@ jobs:
     with:
       node-version: ${{ inputs.node-version }}
       run-build: ${{ inputs.run-build }}
+      run-typecheck: ${{ inputs.run-typecheck }}
