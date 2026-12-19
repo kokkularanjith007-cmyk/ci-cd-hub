@@ -21,7 +21,6 @@ jobs:
         uses: actions/checkout@v6
 
       - name: validate workflows files
-        uses: docker://rhysd/actionslint:1.7.12
+        uses: docker://rhysd/actionlint:1.7.12
         with:
             args: -color
-            
