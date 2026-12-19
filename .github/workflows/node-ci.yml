@@ -11,6 +11,10 @@ on:
         type: boolean
         required: true
     
+      run-typecheck:
+        type: boolean
+        required: false
+
 permissions:
   contents: read
 
@@ -29,6 +33,11 @@ jobs:
 
           - name: install dependencies
             run: npm ci
+
+          - name: type checking
+            if: ${{ inputs.run-typecheck }}
+            run: npm run typecheck
+
             
           - name: run tests
             run: npm test
@@ -36,4 +45,3 @@ jobs:
           - name: build application
             if: ${{ inputs.run-build }}
             run: npm run build
-
